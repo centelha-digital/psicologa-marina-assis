@@ -13,8 +13,6 @@
   --titulo: "Marcellus", Georgia, serif;
   --corpo: "Source Sans 3", "Segoe UI", sans-serif;
   --raio: 8px;
-  /* Imagem de fundo da abertura: trocar "none" por url("img/fundo.webp") quando chegar */
-  --fundo-imagem: none;
 }
 
 * { box-sizing: border-box; }
@@ -32,7 +30,7 @@ h3 { font-size: 1.35rem; color: var(--primaria); margin-bottom: .5rem; }
 p { margin: 0 0 1rem; max-width: 60ch; }
 
 .caixa { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
-.bloco { padding-block: clamp(4rem, 9vw, 7.5rem); }
+.bloco { padding-block: clamp(3rem, 6vw, 5rem); }
 .bloco-claro { background: var(--superficie); }
 .pular { position: absolute; left: -999px; }
 .pular:focus { left: 1rem; top: 1rem; z-index: 30; background: var(--claro); color: var(--texto); padding: .5rem 1rem; }
@@ -43,7 +41,7 @@ p { margin: 0 0 1rem; max-width: 60ch; }
 .botao-linha { background: transparent; color: var(--acao-escura); }
 
 /* Topo */
-.topo { position: sticky; top: 0; z-index: 20; background: var(--primaria); color: var(--claro); }
+.topo { position: sticky; top: 0; z-index: 20; background: rgba(31, 58, 47, .92); color: var(--claro); }
 .topo-linha { display: flex; align-items: center; gap: 1.5rem; min-height: 76px; }
 .marca { margin-right: auto; display: flex; align-items: center; gap: .85rem; text-decoration: none; }
 .marca img { width: auto; height: 42px; }
@@ -56,8 +54,8 @@ p { margin: 0 0 1rem; max-width: 60ch; }
 .botao-topo { padding: .5rem 1.1rem; font-size: 1rem; }
 
 /* Abertura */
-.abertura { position: relative; isolation: isolate; padding-block: clamp(2rem, 5vw, 4.5rem); }
-.abertura::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fundo-imagem) center / cover no-repeat; opacity: .18; }
+.abertura { position: relative; isolation: isolate; padding-block: clamp(2rem, 5vw, 4.5rem) calc(var(--curva) + 1.5rem); }
+.abertura::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("img/fundo-hero.webp") center / cover no-repeat; opacity: .28; }
 .abertura-grade { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .abertura h1 { margin-bottom: 1.5rem; }
 .apoio { font-size: 1.3rem; line-height: 1.5; color: var(--apagado); max-width: 34ch; margin-bottom: 2rem; }
@@ -88,7 +86,6 @@ p { margin: 0 0 1rem; max-width: 60ch; }
 .servicos dd { margin: 0; max-width: 56ch; opacity: .9; }
 
 /* Como trabalha */
-#como { padding-top: 0; }
 .pontos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 6vw, 6rem); }
 .pontos li { border-top: 1px solid var(--linha); padding: 1.5rem 0 1rem; }
 
@@ -136,8 +133,17 @@ td { text-align: right; font-variant-numeric: tabular-nums; }
 .rodape .crise { margin-top: 1rem; font-weight: 600; }
 .direitos { opacity: .8; }
 
-.flutuante { position: fixed; right: 1rem; bottom: 1rem; z-index: 25; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--acao); color: var(--claro); border: 2px solid var(--claro); }
+.flutuante { position: fixed; right: 1rem; bottom: 1rem; z-index: 25; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff; border: 2px solid #fff; }
 .flutuante svg { width: 30px; height: 30px; }
+
+/* Transições entre seções: duas linhas fluidas, cobre claro e verde */
+:root { --curva: clamp(44px, 7vw, 96px); }
+.curva { position: relative; height: var(--curva); background: var(--de); margin-block: -1px; z-index: 1; pointer-events: none; }
+.curva::before, .curva::after, .curva i { content: ""; position: absolute; inset: 0; -webkit-mask: var(--forma) center / 100% 100% no-repeat; mask: var(--forma) center / 100% 100% no-repeat; }
+.curva::before { background: #C99A78; --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 36C240-4 480 4 720 38S1200 84 1440 16V100H0Z'/%3E%3C/svg%3E"); }
+.curva::after { background: var(--secundaria); --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50C240 26 480 26 720 50S1200 88 1440 38V100H0Z'/%3E%3C/svg%3E"); }
+.curva i { background: var(--para); --forma: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 64C240 42 480 36 720 62S1200 94 1440 56V100H0Z'/%3E%3C/svg%3E"); }
+.curva-hero { margin-top: calc(-1 * var(--curva)); }
 
 /* Entrada discreta: só quando o script está ativo */
 .js .surge { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }

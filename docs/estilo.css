@@ -78,6 +78,7 @@ p { margin: 0 0 1rem; max-width: 60ch; }
 .lado { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(1.5rem, 5vw, 4.5rem); align-items: start; }
 
 /* Atendimentos */
+.em-pe { height: min(640px, 70svh); width: auto; margin-inline: auto; }
 .bloco-verde { background: var(--primaria); color: var(--claro); }
 .bloco-verde h2, .bloco-verde dt { color: var(--claro); }
 .servicos { margin: 0; }
@@ -87,6 +88,7 @@ p { margin: 0 0 1rem; max-width: 60ch; }
 .servicos dd { margin: 0; max-width: 56ch; opacity: .9; }
 
 /* Como trabalha */
+#como { padding-top: 0; }
 .pontos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 6vw, 6rem); }
 .pontos li { border-top: 1px solid var(--linha); padding: 1.5rem 0 1rem; }
 
@@ -149,6 +151,7 @@ td { text-align: right; font-variant-numeric: tabular-nums; }
   .botao-topo { display: none; }
   .credenciais ul { grid-template-columns: 1fr 1fr; justify-content: stretch; }
   .lado { grid-template-columns: 1fr; gap: 0; }
+  .em-pe { height: 420px; margin-bottom: 2.5rem; }
 }
 
 @media (max-width: 720px) {
